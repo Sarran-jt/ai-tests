@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turbo Kart Racing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="title-container">
+                <h1 class="game-title">TURBO KART</h1>
+                <h2 class="game-subtitle">RACING</h2>
+            </div>
+            <div class="menu-options">
+                <button id="start-btn" class="menu-btn" onclick="startRace()">START RACE</button>
+                <div class="controls-info">
+                    <h3>CONTROLS</h3>
+                    <p>↑ / W - Accelerate</p>
+                    <p>↓ / S - Brake</p>
+                    <p>← / A - Steer Left</p>
+                    <p>→ / D - Steer Right</p>
+                    <p>SPACE - Use Item</p>
+                </div>
+            </div>
+            <div class="track-select">
+                <h3>SELECT TRACK</h3>
+                <div class="track-options">
+                    <button class="track-btn active" data-track="circuit">Rainbow Circuit</button>
+                    <button class="track-btn" data-track="beach">Sunset Beach</button>
+                    <button class="track-btn" data-track="volcano">Volcano Valley</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-left">
+                    <div class="position-display">
+                        <span id="current-position">1</span>
+                        <span class="position-suffix">ST</span>
+                    </div>
+                    <div class="lap-display">
+                        LAP <span id="current-lap">1</span>/<span id="total-laps">3</span>
+                    </div>
+                </div>
+                
+                <div class="hud-center">
+                    <div id="countdown" class="hidden">3</div>
+                    <div id="item-box" class="hidden">
+                        <span id="item-icon"></span>
+                    </div>
+                </div>
+                
+                <div class="hud-right">
+                    <div class="speed-display">
+                        <span id="speed-value">0</span>
+                        <span class="speed-unit">km/h</span>
+                    </div>
+                    <div class="speedometer">
+                        <div id="speed-bar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mini Map -->
+            <div id="mini-map">
+                <canvas id="map-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Finish Screen -->
+        <div id="finish-screen" class="screen hidden">
+            <div class="finish-content">
+                <h1 id="finish-title">FINISH!</h1>
+                <div class="results">
+                    <div class="result-row">
+                        <span>Position:</span>
+                        <span id="final-position">1st</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Best Lap:</span>
+                        <span id="best-lap-time">0:00.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Total Time:</span>
+                        <span id="total-time">0:00.00</span>
+                    </div>
+                </div>
+                <div class="finish-buttons">
+                    <button id="retry-btn" class="menu-btn">RACE AGAIN</button>
+                    <button id="menu-btn" class="menu-btn secondary">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen hidden">
+            <div class="pause-content">
+                <h1>PAUSED</h1>
+                <button id="resume-btn" class="menu-btn">RESUME</button>
+                <button id="quit-btn" class="menu-btn secondary">QUIT TO MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
